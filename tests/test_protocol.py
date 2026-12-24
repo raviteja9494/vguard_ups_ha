@@ -67,6 +67,20 @@ def test_parse_telemetry_stringifies_and_drops_nulls():
     assert values == {"VG014": "230.5"}
 
 
+def test_parse_solar_telemetry_values():
+    values = protocol.parse_telemetry(
+        '{"VG029":{"VG141":1250,"VG174":3.5,"VG088":"2.0","VG089":null}}'
+    )
+    assert values == {"VG141": "1250", "VG174": "3.5", "VG088": "2.0"}
+    assert protocol.number(values["VG141"], 100) == 12.5
+    assert protocol.number(values["VG174"]) == 3.5
+
+
+@pytest.mark.parametrize("value", ["NA", "", "nan", "inf", "not-a-number"])
+def test_solar_numeric_values_can_be_invalid(value):
+    assert protocol.number(value) is None
+
+
 @pytest.mark.parametrize("payload", [
     "start",
     '{"VG029":{"VG011":"-59","VG012":"1.6",',  # Cut off mid-message

@@ -32,6 +32,7 @@ from .entity import VGuardEntity
 
 POWER_SOURCES = {"0": "mains", "1": "battery"}
 BATTERY_STATES = {"0": "normal", "1": "charging", "2": "low"}
+SOLAR_CODES = {"VG141", "VG174", "VG088", "VG089"}
 
 
 def _scaled(scale: float) -> Callable[[str], float | None]:
@@ -112,6 +113,21 @@ INVERTER_SENSORS = (
         native_unit_of_measurement=UnitOfElectricPotential.VOLT,
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
+    VGuardSensorDescription(
+        key="solar_current", translation_key="solar_current", code="VG141",
+        convert=_scaled(100), device_class=SensorDeviceClass.CURRENT,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
+    ),
+    VGuardSensorDescription(
+        key="solar_savings_today", translation_key="solar_savings_today", code="VG174",
+    ),
+    VGuardSensorDescription(
+        key="solar_savings_yesterday", translation_key="solar_savings_yesterday", code="VG088",
+    ),
+    VGuardSensorDescription(
+        key="solar_savings_total", translation_key="solar_savings_total", code="VG089",
+    ),
 )
 
 WIFI_SENSORS = (
@@ -138,8 +154,28 @@ async def async_setup_entry(
     device = entry.runtime_data
     descriptions = (INVERTER_SENSORS if device.is_inverter else ()) + WIFI_SENSORS
     async_add_entities(
-        VGuardSensor(device, description, description.code) for description in descriptions
+        VGuardSensor(device, description, description.code)
+        for description in descriptions
+        if description.code not in SOLAR_CODES
     )
+    if not device.is_inverter:
+        return
+
+    added: set[str] = set()
+
+    def add_reported_solar(codes: set[str]) -> None:
+        new_codes = codes & SOLAR_CODES - added
+        if not new_codes:
+            return
+        solar = [description for description in INVERTER_SENSORS
+                 if description.code in new_codes]
+        async_add_entities(
+            VGuardSensor(device, description, description.code) for description in solar
+        )
+        added.update(new_codes)
+
+    add_reported_solar(set(device.values))
+    entry.async_on_unload(device.async_add_listener(add_reported_solar))
 
 
 class VGuardSensor(VGuardEntity, SensorEntity):

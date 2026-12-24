@@ -131,6 +131,18 @@
       "low_battery_alarm_voltage": {
         "name": "Low battery alarm voltage"
       },
+      "solar_current": {
+        "name": "Solar current"
+      },
+      "solar_savings_today": {
+        "name": "Solar savings today"
+      },
+      "solar_savings_yesterday": {
+        "name": "Solar savings yesterday"
+      },
+      "solar_savings_total": {
+        "name": "Solar savings total"
+      },
       "wifi_signal": {
         "name": "Wi-Fi signal"
       },
