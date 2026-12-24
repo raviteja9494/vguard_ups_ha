@@ -68,6 +68,9 @@
       },
       "mains_forced_cutoff": {
         "name": "Mains forced cutoff"
+      },
+      "extra_backup": {
+        "name": "Extra backup"
       }
     },
     "number": {
@@ -117,7 +120,7 @@
         "name": "Battery capacity"
       },
       "battery_alarm_raw": {
-        "name": "Battery alarm (raw)"
+        "name": "Battery alarm (VG071, raw)"
       },
       "solar_current": {
         "name": "Solar current"
@@ -140,11 +143,8 @@
       "battery_level": {
         "name": "Battery level"
       },
-      "battery_capacity_raw": {
-        "name": "Battery capacity (raw)"
-      },
       "battery_remaining_raw": {
-        "name": "Battery remaining (raw)"
+        "name": "Battery remaining (VG097, raw)"
       },
       "night_forced_cutoff": {
         "name": "Night forced cutoff"
@@ -153,40 +153,37 @@
         "name": "Power cut duration today"
       },
       "forced_cutoff_time_raw": {
-        "name": "Forced cutoff time (raw)"
+        "name": "Forced cutoff time (VG037, raw)"
       },
       "power_cuts_today": {
         "name": "Power cuts today"
       },
       "alarm_code_raw": {
-        "name": "Alarm code (raw)"
+        "name": "Alarm code (VG033, raw)"
       },
       "solar_alarm_raw": {
-        "name": "Solar alarm (raw)"
+        "name": "Solar alarm (VG184, raw)"
       },
       "backup_mode_raw": {
-        "name": "Backup mode (raw)"
+        "name": "Backup mode (VG095, raw)"
       },
       "battery_type_raw": {
-        "name": "Battery type (raw)"
+        "name": "Battery type (VG022, raw)"
       },
       "charging_mode_raw": {
-        "name": "Charging mode (raw)"
+        "name": "Charging mode (VG023, raw)"
       },
       "load_alarm_raw": {
-        "name": "Load alarm (raw)"
+        "name": "Load alarm (VG050, raw)"
       },
-      "battery_count_raw": {
-        "name": "Battery count (raw)"
+      "battery_count": {
+        "name": "Number of batteries"
       },
       "power_saver_raw": {
-        "name": "Power saver (raw)"
+        "name": "Power saver (VG183, raw)"
       },
-      "extra_backup_raw": {
-        "name": "Extra backup (raw)"
-      },
-      "firmware_version_raw": {
-        "name": "Firmware version (raw)"
+      "firmware_version": {
+        "name": "Firmware version"
       },
       "wifi_signal": {
         "name": "Wi-Fi signal"

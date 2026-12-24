@@ -48,7 +48,7 @@ class VGuardSensorDescription(SensorEntityDescription):
     """A sensor read from one VG code."""
 
     code: str
-    convert: Callable[[str], float | str | None] = protocol.number
+    convert: Callable[[str], int | float | str | None] = protocol.number
 
 
 INVERTER_SENSORS = (
@@ -141,12 +141,6 @@ INVERTER_SENSORS = (
         icon="mdi:gauge",
     ),
     VGuardSensorDescription(
-        key="battery_capacity_raw", translation_key="battery_capacity_raw", code="VG104",
-        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
-        entity_registry_enabled_default=False,
-        icon="mdi:numeric",
-    ),
-    VGuardSensorDescription(
         key="battery_remaining_raw", translation_key="battery_remaining_raw", code="VG097",
         convert=str, entity_category=EntityCategory.DIAGNOSTIC,
         entity_registry_enabled_default=False,
@@ -209,10 +203,9 @@ INVERTER_SENSORS = (
         entity_registry_enabled_default=False, icon="mdi:numeric",
     ),
     VGuardSensorDescription(
-        key="battery_count_raw", translation_key="battery_count_raw", code="VG135",
-        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
-        entity_registry_enabled_default=False,
-        icon="mdi:numeric",
+        key="battery_count", translation_key="battery_count", code="VG135",
+        convert=protocol.integer, entity_category=EntityCategory.DIAGNOSTIC,
+        icon="mdi:car-battery",
     ),
     VGuardSensorDescription(
         key="power_saver_raw", translation_key="power_saver_raw", code="VG183",
@@ -221,16 +214,9 @@ INVERTER_SENSORS = (
         icon="mdi:numeric",
     ),
     VGuardSensorDescription(
-        key="extra_backup_raw", translation_key="extra_backup_raw", code="VG072",
+        key="firmware_version", translation_key="firmware_version", code="VG010",
         convert=str, entity_category=EntityCategory.DIAGNOSTIC,
-        entity_registry_enabled_default=False,
-        icon="mdi:numeric",
-    ),
-    VGuardSensorDescription(
-        key="firmware_version_raw", translation_key="firmware_version_raw", code="VG010",
-        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
-        entity_registry_enabled_default=False,
-        icon="mdi:numeric",
+        icon="mdi:chip",
     ),
 )
 
@@ -248,8 +234,8 @@ BATTERY_LEVEL_DESCRIPTION = VGuardSensorDescription(
 
 OPTIONAL_INVERTER_CODES = SOLAR_CODES | {
     "VG017", "VG020", "VG022", "VG023", "VG050", "VG071", "VG096", "VG098",
-    "VG104", "VG097", "VG100", "VG219", "VG038", "VG037", "VG070", "VG069",
-    "VG033", "VG184", "VG095", "VG135", "VG183", "VG072", "VG010",
+    "VG104", "VG097", "VG219", "VG037", "VG070", "VG069", "VG033", "VG184",
+    "VG095", "VG135", "VG183", "VG010",
 }
 
 WIFI_SENSORS = (
@@ -318,7 +304,7 @@ class VGuardSensor(VGuardEntity, SensorEntity):
     entity_description: VGuardSensorDescription
 
     @property
-    def native_value(self) -> float | str | None:
+    def native_value(self) -> int | float | str | None:
         if (raw := self.raw) is None:
             return None
         return self.entity_description.convert(raw)

@@ -23,6 +23,9 @@ MAINS_FORCED_CUTOFF = BinarySensorEntityDescription(
     key="mains_forced_cutoff", translation_key="mains_forced_cutoff",
     icon="mdi:power-plug-off",
 )
+EXTRA_BACKUP = BinarySensorEntityDescription(
+    key="extra_backup", translation_key="extra_backup",
+)
 
 
 async def async_setup_entry(
@@ -36,7 +39,11 @@ async def async_setup_entry(
         async_add_entities([VGuardHeating(device, HEATING, protocol.CODE_HEATER_HEATING)])
         return
 
-    descriptions = {"VG100": HOLIDAY_MODE, "VG038": MAINS_FORCED_CUTOFF}
+    descriptions = {
+        "VG100": (HOLIDAY_MODE, "1"),
+        "VG038": (MAINS_FORCED_CUTOFF, "1"),
+        "VG072": (EXTRA_BACKUP, "1000"),
+    }
     added: set[str] = set()
 
     def add_reported(codes: set[str]) -> None:
@@ -44,7 +51,9 @@ async def async_setup_entry(
         if not new_codes:
             return
         async_add_entities(
-            VGuardReportedBinarySensor(device, descriptions[code], code)
+            VGuardReportedBinarySensor(
+                device, descriptions[code][0], code, descriptions[code][1]
+            )
             for code in new_codes
         )
         added.update(new_codes)
@@ -66,10 +75,12 @@ class VGuardHeating(VGuardEntity, BinarySensorEntity):
 class VGuardReportedBinarySensor(VGuardEntity, BinarySensorEntity):
     """A binary state the inverter reports without accepting control commands."""
 
+    def __init__(self, device, description, code: str, on_value: str) -> None:
+        super().__init__(device, description, code)
+        self.on_value = on_value
+
     @property
     def is_on(self) -> bool | None:
-        if self.raw == "1":
-            return True
-        if self.raw == "0":
-            return False
-        return None
+        if self.raw is None or protocol.number(self.raw) is None:
+            return None
+        return protocol.number(self.raw) == protocol.number(self.on_value)

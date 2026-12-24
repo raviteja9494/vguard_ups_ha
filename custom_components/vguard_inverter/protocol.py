@@ -127,6 +127,19 @@ def number(value: str | None, scale: float = 1, precision: int = 3) -> float | N
     return round(number / scale, precision) if math.isfinite(number) else None
 
 
+def integer(value: str | None) -> int | None:
+    """Return an integral telemetry value, or None when it is invalid or fractional."""
+    if value is None:
+        return None
+    try:
+        parsed = float(value)
+    except ValueError:
+        return None
+    if not math.isfinite(parsed) or not parsed.is_integer():
+        return None
+    return int(parsed)
+
+
 def first_number(value: str | None, scale: float = 1) -> float | None:
     """Parse the first comma-separated reading and apply its scale."""
     if value is None:

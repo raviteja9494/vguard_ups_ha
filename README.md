@@ -94,15 +94,33 @@ Some water heaters may encrypt their messages with a 16-character key and IV tha
 | Solar current, Solar power (estimated) | Sensor | A and W; estimated power is current × battery voltage |
 | Solar savings today, yesterday | Sensor | kWh |
 | Solar savings total (raw) | Sensor | Raw value; scale unknown, disabled by default |
-| Battery capacity, Battery alarm, Battery type, Charging mode, Battery remaining | Sensor | Raw diagnostics, disabled by default |
+| Battery capacity | Sensor | Ah, diagnostic |
+| Battery alarm, Battery type, Charging mode, Battery remaining | Sensor | Raw diagnostics, disabled by default |
 | Power cut duration today, Night forced cutoff | Sensor | Minutes, hours |
 | Power cuts today | Sensor | Count from the first value in the reported list |
-| Load alarm, forced cutoff time, alarm values, backup mode, battery count, power saver, extra backup, firmware | Sensor | Raw diagnostics, disabled by default and created only when reported |
+| Load alarm, forced cutoff time, alarm code, solar alarm, backup mode, power saver | Sensor | Raw diagnostics, disabled by default and created only when reported |
+| Number of batteries | Sensor | Integer count |
+| Firmware version | Sensor | Text diagnostic |
 | Wi-Fi signal, Wi-Fi network | Sensor | Diagnostic, disabled by default |
-| Holiday mode, Mains forced cutoff | Binary sensor | Read-only reported states |
+| Holiday mode, Mains forced cutoff, Extra backup | Binary sensor | Read-only reported states |
 | Inverter mode | Select | Normal, UPS or Equipment |
 | Turbo charging, Mains changeover buzzer, Appliance mode, Daytime load usage | Switch | Inverter settings |
 | Performance level | Number | Inverter setting |
+
+Unmapped diagnostic readings are shown raw and disabled by default. Use the matching app screen or setting to collect before/after telemetry and identify their exact values; no raw state values are decoded yet.
+
+| Code | Diagnostic | How to identify it |
+|---|---|---|
+| VG033 | Alarm code | Capture the raw value when the app displays an alarm. |
+| VG095 | Backup mode | Compare the raw value before and after changing backup mode in the app. |
+| VG184 | Solar alarm | Capture the raw value while the app reports a solar alarm. |
+| VG183 | Power saver | Compare raw values across the app's power saver setting. |
+| VG022 | Battery type | Record the raw value for each battery type selected in the app. |
+| VG023 | Charging mode | Record the raw value for each charging mode selected in the app. |
+| VG037 | Forced cutoff time | Compare the raw value with the cutoff time selected in the app. |
+| VG097 | Battery remaining | Compare with the app's battery remaining display and its unit. |
+| VG071 | Battery alarm | Compare with the battery alarm shown or configured in the app. |
+| VG050 | Load alarm | Compare with the load alarm threshold in the app. |
 
 ### Water heater (beta)
 
