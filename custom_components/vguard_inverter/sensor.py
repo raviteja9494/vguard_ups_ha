@@ -128,7 +128,96 @@ INVERTER_SENSORS = (
     VGuardSensorDescription(
         key="solar_savings_total", translation_key="solar_savings_total", code="VG089",
     ),
+    VGuardSensorDescription(
+        key="load_percentage", translation_key="load_percentage", code="VG096",
+        state_class=SensorStateClass.MEASUREMENT, native_unit_of_measurement=PERCENTAGE,
+    ),
+    VGuardSensorDescription(
+        key="battery_level_raw", translation_key="battery_level_raw", code="VG098",
+        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    VGuardSensorDescription(
+        key="battery_capacity_raw", translation_key="battery_capacity_raw", code="VG104",
+        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    VGuardSensorDescription(
+        key="battery_remaining_raw", translation_key="battery_remaining_raw", code="VG097",
+        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    VGuardSensorDescription(
+        key="holiday_mode_raw", translation_key="holiday_mode_raw", code="VG100",
+        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    VGuardSensorDescription(
+        key="night_forced_cutoff", translation_key="night_forced_cutoff", code="VG219",
+        device_class=SensorDeviceClass.DURATION, state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfTime.SECONDS,
+    ),
+    VGuardSensorDescription(
+        key="mains_forced_cutoff_raw", translation_key="mains_forced_cutoff_raw", code="VG038",
+        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    VGuardSensorDescription(
+        key="forced_cutoff_time_raw", translation_key="forced_cutoff_time_raw", code="VG037",
+        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    VGuardSensorDescription(
+        key="power_cuts_7d_raw", translation_key="power_cuts_7d_raw", code="VG070",
+        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    VGuardSensorDescription(
+        key="power_cut_durations_7d_raw", translation_key="power_cut_durations_7d_raw",
+        code="VG069", convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    VGuardSensorDescription(
+        key="alarm_code_raw", translation_key="alarm_code_raw", code="VG033",
+        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    VGuardSensorDescription(
+        key="solar_alarm_raw", translation_key="solar_alarm_raw", code="VG184",
+        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    VGuardSensorDescription(
+        key="backup_mode_raw", translation_key="backup_mode_raw", code="VG095",
+        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    VGuardSensorDescription(
+        key="battery_count_raw", translation_key="battery_count_raw", code="VG135",
+        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    VGuardSensorDescription(
+        key="power_saver_raw", translation_key="power_saver_raw", code="VG183",
+        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    VGuardSensorDescription(
+        key="extra_backup_raw", translation_key="extra_backup_raw", code="VG072",
+        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    VGuardSensorDescription(
+        key="firmware_version_raw", translation_key="firmware_version_raw", code="VG010",
+        convert=str, entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
 )
+
+OPTIONAL_INVERTER_CODES = SOLAR_CODES | {
+    "VG096", "VG098", "VG104", "VG097", "VG100", "VG219", "VG038", "VG037",
+    "VG070", "VG069", "VG033", "VG184", "VG095", "VG135", "VG183", "VG072", "VG010",
+}
 
 WIFI_SENSORS = (
     VGuardSensorDescription(
@@ -156,26 +245,26 @@ async def async_setup_entry(
     async_add_entities(
         VGuardSensor(device, description, description.code)
         for description in descriptions
-        if description.code not in SOLAR_CODES
+        if description.code not in OPTIONAL_INVERTER_CODES
     )
     if not device.is_inverter:
         return
 
     added: set[str] = set()
 
-    def add_reported_solar(codes: set[str]) -> None:
-        new_codes = codes & SOLAR_CODES - added
+    def add_reported_sensors(codes: set[str]) -> None:
+        new_codes = codes & OPTIONAL_INVERTER_CODES - added
         if not new_codes:
             return
-        solar = [description for description in INVERTER_SENSORS
-                 if description.code in new_codes]
+        reported = [description for description in INVERTER_SENSORS
+                    if description.code in new_codes]
         async_add_entities(
-            VGuardSensor(device, description, description.code) for description in solar
+            VGuardSensor(device, description, description.code) for description in reported
         )
         added.update(new_codes)
 
-    add_reported_solar(set(device.values))
-    entry.async_on_unload(device.async_add_listener(add_reported_solar))
+    add_reported_sensors(set(device.values))
+    entry.async_on_unload(device.async_add_listener(add_reported_sensors))
 
 
 class VGuardSensor(VGuardEntity, SensorEntity):

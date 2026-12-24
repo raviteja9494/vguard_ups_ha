@@ -85,13 +85,17 @@ Some water heaters may encrypt their messages with a 16-character key and IV tha
 | Mains voltage, Output voltage | Sensor | V |
 | Output frequency | Sensor | Hz |
 | Load | Sensor | % of the inverter's rating; 0 while on mains |
+| Load percentage | Sensor | %; created when reported |
 | Power source | Sensor | Mains or Battery |
 | Battery voltage, Charging current | Sensor | V, A |
 | Battery status | Sensor | Normal, Charging or Low |
 | Battery health | Sensor | % |
 | Backup time | Sensor | Estimated minutes on battery at the current load |
 | Backup energy used | Sensor | Wh supplied from the battery, total increasing |
+| Solar current, Solar savings today/yesterday/total | Sensor | A for current; savings units unconfirmed |
 | Battery capacity, Low battery alarm voltage | Sensor | Diagnostic |
+| Night forced cutoff | Sensor | Seconds |
+| Battery level/capacity/remaining, holiday mode, forced cutoff values, 7-day power-cut lists, alarm values, backup mode, battery count, power saver, extra backup, firmware | Sensor | Raw diagnostic values, disabled by default and created only when reported |
 | Wi-Fi signal, Wi-Fi network | Sensor | Diagnostic, disabled by default |
 | Inverter mode | Select | Normal, UPS or Equipment |
 | Turbo charging, Mains changeover buzzer, Appliance mode, Daytime load usage | Switch | Inverter settings |

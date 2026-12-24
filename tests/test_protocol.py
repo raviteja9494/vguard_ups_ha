@@ -76,6 +76,20 @@ def test_parse_solar_telemetry_values():
     assert protocol.number(values["VG174"]) == 3.5
 
 
+def test_parse_additional_inverter_telemetry():
+    values = protocol.parse_telemetry(
+        '{"VG029":{"VG096":73,"VG098":85,"VG104":"200","VG097":"NA",'
+        '"VG219":1800,"VG070":"1,0,2","VG069":"12,0,4","VG010":"1.2.3"}}'
+    )
+    assert values == {
+        "VG096": "73", "VG098": "85", "VG104": "200", "VG097": "NA",
+        "VG219": "1800", "VG070": "1,0,2", "VG069": "12,0,4", "VG010": "1.2.3",
+    }
+    assert protocol.number(values["VG096"]) == 73
+    assert protocol.number(values["VG219"]) == 1800
+    assert protocol.number(values["VG097"]) is None
+
+
 @pytest.mark.parametrize("value", ["NA", "", "nan", "inf", "not-a-number"])
 def test_solar_numeric_values_can_be_invalid(value):
     assert protocol.number(value) is None

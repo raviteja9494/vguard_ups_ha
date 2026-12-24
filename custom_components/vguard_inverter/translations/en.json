@@ -143,6 +143,57 @@
       "solar_savings_total": {
         "name": "Solar savings total"
       },
+      "load_percentage": {
+        "name": "Load percentage"
+      },
+      "battery_level_raw": {
+        "name": "Battery level (raw)"
+      },
+      "battery_capacity_raw": {
+        "name": "Battery capacity (raw)"
+      },
+      "battery_remaining_raw": {
+        "name": "Battery remaining (raw)"
+      },
+      "holiday_mode_raw": {
+        "name": "Holiday mode (raw)"
+      },
+      "night_forced_cutoff": {
+        "name": "Night forced cutoff"
+      },
+      "mains_forced_cutoff_raw": {
+        "name": "Mains forced cutoff (raw)"
+      },
+      "forced_cutoff_time_raw": {
+        "name": "Forced cutoff time (raw)"
+      },
+      "power_cuts_7d_raw": {
+        "name": "Power cuts in 7 days (raw)"
+      },
+      "power_cut_durations_7d_raw": {
+        "name": "Power cut durations in 7 days (raw)"
+      },
+      "alarm_code_raw": {
+        "name": "Alarm code (raw)"
+      },
+      "solar_alarm_raw": {
+        "name": "Solar alarm (raw)"
+      },
+      "backup_mode_raw": {
+        "name": "Backup mode (raw)"
+      },
+      "battery_count_raw": {
+        "name": "Battery count (raw)"
+      },
+      "power_saver_raw": {
+        "name": "Power saver (raw)"
+      },
+      "extra_backup_raw": {
+        "name": "Extra backup (raw)"
+      },
+      "firmware_version_raw": {
+        "name": "Firmware version (raw)"
+      },
       "wifi_signal": {
         "name": "Wi-Fi signal"
       },
