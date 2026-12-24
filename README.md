@@ -92,7 +92,9 @@ Some water heaters may encrypt their messages with a 16-character key and IV tha
 | Battery health | Sensor | % |
 | Backup time | Sensor | Estimated minutes on battery at the current load |
 | Backup energy used | Sensor | Wh supplied from the battery, total increasing |
-| Solar current, Solar savings today/yesterday/total | Sensor | A for current; savings units unconfirmed |
+| Solar current, Solar power (estimated) | Sensor | A and W; estimated power is current × battery voltage |
+| Solar savings today, yesterday | Sensor | kWh |
+| Solar savings total (raw) | Sensor | Raw value; scale unknown, disabled by default |
 | Battery capacity, Low battery alarm voltage | Sensor | Diagnostic |
 | Night forced cutoff | Sensor | Seconds |
 | Battery level/capacity/remaining, holiday mode, forced cutoff values, 7-day power-cut lists, alarm values, backup mode, battery count, power saver, extra backup, firmware | Sensor | Raw diagnostic values, disabled by default and created only when reported |

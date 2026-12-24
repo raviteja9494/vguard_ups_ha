@@ -141,7 +141,10 @@
         "name": "Solar savings yesterday"
       },
       "solar_savings_total": {
-        "name": "Solar savings total"
+        "name": "Solar savings total (raw)"
+      },
+      "solar_power_estimated": {
+        "name": "Solar power (estimated)"
       },
       "load_percentage": {
         "name": "Load percentage"

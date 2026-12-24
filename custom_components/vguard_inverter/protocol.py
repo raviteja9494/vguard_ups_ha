@@ -127,6 +127,15 @@ def number(value: str | None, scale: float = 1) -> float | None:
     return round(number / scale, 3) if math.isfinite(number) else None
 
 
+def solar_power(solar_current: str | None, battery_voltage: str | None) -> float | None:
+    """Estimate solar power in watts from current (hundredths of an amp) and battery volts."""
+    if (current := number(solar_current, 100)) is None:
+        return None
+    if (voltage := number(battery_voltage)) is None:
+        return None
+    return current * voltage
+
+
 def mac_address(value: str | None) -> str | None:
     """Format a reported Wi-Fi MAC (`a1b2c3d4e5f6`) with colons."""
     if value is None or not re.fullmatch(r"[0-9A-Fa-f]{12}", value):

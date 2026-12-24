@@ -95,6 +95,19 @@ def test_solar_numeric_values_can_be_invalid(value):
     assert protocol.number(value) is None
 
 
+def test_estimated_solar_power():
+    assert protocol.solar_power("1250", "12.0") == 150
+    assert protocol.solar_power(None, "12.0") is None
+    assert protocol.solar_power("1250", None) is None
+
+
+@pytest.mark.parametrize(("current", "voltage"), [
+    ("NA", "12.0"), ("1250", "bad"), ("nan", "12.0"), ("1250", "inf"),
+])
+def test_estimated_solar_power_invalid(current, voltage):
+    assert protocol.solar_power(current, voltage) is None
+
+
 @pytest.mark.parametrize("payload", [
     "start",
     '{"VG029":{"VG011":"-59","VG012":"1.6",',  # Cut off mid-message
