@@ -116,7 +116,7 @@ def set_command(code: str, value: Any) -> str:
     return f"{code}:{value}"
 
 
-def number(value: str | None, scale: float = 1) -> float | None:
+def number(value: str | None, scale: float = 1, precision: int = 3) -> float | None:
     """Return a reported value as a number, or None when it isn't one."""
     if value is None:
         return None
@@ -124,7 +124,14 @@ def number(value: str | None, scale: float = 1) -> float | None:
         number = float(value)
     except ValueError:
         return None
-    return round(number / scale, 3) if math.isfinite(number) else None
+    return round(number / scale, precision) if math.isfinite(number) else None
+
+
+def first_number(value: str | None, scale: float = 1) -> float | None:
+    """Parse the first comma-separated reading and apply its scale."""
+    if value is None:
+        return None
+    return number(value.split(",", 1)[0].strip(), scale)
 
 
 def solar_power(solar_current: str | None, battery_voltage: str | None) -> float | None:
@@ -134,6 +141,15 @@ def solar_power(solar_current: str | None, battery_voltage: str | None) -> float
     if (voltage := number(battery_voltage)) is None:
         return None
     return current * voltage
+
+
+def battery_level(level: str | None, capacity: str | None) -> float | None:
+    """Return battery level as a percentage, or None without a positive capacity."""
+    raw_level = number(level)
+    raw_capacity = number(capacity)
+    if raw_level is None or raw_capacity is None or raw_capacity <= 0:
+        return None
+    return round(raw_level / raw_capacity * 100, 2)
 
 
 def mac_address(value: str | None) -> str | None:

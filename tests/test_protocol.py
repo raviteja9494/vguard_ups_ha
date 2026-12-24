@@ -108,6 +108,27 @@ def test_estimated_solar_power_invalid(current, voltage):
     assert protocol.solar_power(current, voltage) is None
 
 
+def test_verified_inverter_sensor_conversions():
+    assert protocol.number("444", 10_000, 4) == 0.0444
+    assert protocol.number("1618", 10) == 161.8
+    assert protocol.first_number("162,15707", 30) == 5.4
+    assert protocol.first_number("4,5") == 4
+    assert protocol.number("397", 100) == 3.97
+    assert protocol.number("397", 10) == 39.7
+    assert protocol.solar_power("397", "13.27") == pytest.approx(52.7, abs=0.1)
+
+
+@pytest.mark.parametrize(("level", "capacity"), [
+    ("50", "100"),
+    ("100", "0"),
+    ("NA", "100"),
+    ("50", None),
+])
+def test_battery_level(level, capacity):
+    expected = 50 if level == "50" and capacity == "100" else None
+    assert protocol.battery_level(level, capacity) == expected
+
+
 @pytest.mark.parametrize("payload", [
     "start",
     '{"VG029":{"VG011":"-59","VG012":"1.6",',  # Cut off mid-message

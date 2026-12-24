@@ -16,7 +16,9 @@ from .device import VGuardConfigEntry, VGuardDevice
 _LOGGER = logging.getLogger(__name__)
 
 PLATFORMS = {
-    protocol.INVERTER: [Platform.NUMBER, Platform.SELECT, Platform.SENSOR, Platform.SWITCH],
+    protocol.INVERTER: [
+        Platform.BINARY_SENSOR, Platform.NUMBER, Platform.SELECT, Platform.SENSOR, Platform.SWITCH,
+    ],
     protocol.WATER_HEATER: [Platform.BINARY_SENSOR, Platform.SENSOR, Platform.WATER_HEATER],
 }
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from homeassistant.components.number import NumberEntity, NumberEntityDescription, NumberMode
-from homeassistant.const import PERCENTAGE, EntityCategory
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -27,11 +27,6 @@ NUMBERS = (
         # 0 when the inverter chooses the level itself
         key="performance_level", translation_key="performance_level", code="VG035",
         native_min_value=0, native_max_value=5, native_step=1, icon="mdi:speedometer",
-    ),
-    VGuardNumberDescription(
-        key="load_alarm_threshold", translation_key="load_alarm_threshold", code="VG050",
-        native_min_value=50, native_max_value=100, native_step=1,
-        native_unit_of_measurement=PERCENTAGE, icon="mdi:alert-circle-outline",
     ),
 )
 

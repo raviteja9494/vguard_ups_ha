@@ -62,14 +62,17 @@
     "binary_sensor": {
       "heating": {
         "name": "Heating"
+      },
+      "holiday_mode": {
+        "name": "Holiday mode"
+      },
+      "mains_forced_cutoff": {
+        "name": "Mains forced cutoff"
       }
     },
     "number": {
       "performance_level": {
         "name": "Performance level"
-      },
-      "load_alarm_threshold": {
-        "name": "Load alarm threshold"
       }
     },
     "select": {
@@ -92,8 +95,8 @@
       "output_frequency": {
         "name": "Output frequency"
       },
-      "load": {
-        "name": "Load"
+      "load_current": {
+        "name": "Load current"
       },
       "battery_voltage": {
         "name": "Battery voltage"
@@ -101,26 +104,11 @@
       "charging_current": {
         "name": "Charging current"
       },
-      "backup_time": {
-        "name": "Backup time"
+      "temperature": {
+        "name": "Temperature"
       },
       "backup_energy": {
         "name": "Backup energy used"
-      },
-      "power_source": {
-        "name": "Power source",
-        "state": {
-          "mains": "Mains",
-          "battery": "Battery"
-        }
-      },
-      "battery_status": {
-        "name": "Battery status",
-        "state": {
-          "normal": "Normal",
-          "charging": "Charging",
-          "low": "Low"
-        }
       },
       "battery_health": {
         "name": "Battery health"
@@ -128,8 +116,8 @@
       "battery_capacity": {
         "name": "Battery capacity"
       },
-      "low_battery_alarm_voltage": {
-        "name": "Low battery alarm voltage"
+      "battery_alarm_raw": {
+        "name": "Battery alarm (raw)"
       },
       "solar_current": {
         "name": "Solar current"
@@ -149,8 +137,8 @@
       "load_percentage": {
         "name": "Load percentage"
       },
-      "battery_level_raw": {
-        "name": "Battery level (raw)"
+      "battery_level": {
+        "name": "Battery level"
       },
       "battery_capacity_raw": {
         "name": "Battery capacity (raw)"
@@ -158,23 +146,17 @@
       "battery_remaining_raw": {
         "name": "Battery remaining (raw)"
       },
-      "holiday_mode_raw": {
-        "name": "Holiday mode (raw)"
-      },
       "night_forced_cutoff": {
         "name": "Night forced cutoff"
       },
-      "mains_forced_cutoff_raw": {
-        "name": "Mains forced cutoff (raw)"
+      "power_cut_duration_today": {
+        "name": "Power cut duration today"
       },
       "forced_cutoff_time_raw": {
         "name": "Forced cutoff time (raw)"
       },
-      "power_cuts_7d_raw": {
-        "name": "Power cuts in 7 days (raw)"
-      },
-      "power_cut_durations_7d_raw": {
-        "name": "Power cut durations in 7 days (raw)"
+      "power_cuts_today": {
+        "name": "Power cuts today"
       },
       "alarm_code_raw": {
         "name": "Alarm code (raw)"
@@ -184,6 +166,15 @@
       },
       "backup_mode_raw": {
         "name": "Backup mode (raw)"
+      },
+      "battery_type_raw": {
+        "name": "Battery type (raw)"
+      },
+      "charging_mode_raw": {
+        "name": "Charging mode (raw)"
+      },
+      "load_alarm_raw": {
+        "name": "Load alarm (raw)"
       },
       "battery_count_raw": {
         "name": "Battery count (raw)"

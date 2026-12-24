@@ -16,6 +16,13 @@ from .entity import VGuardEntity
 HEATING = BinarySensorEntityDescription(
     key="heating", translation_key="heating", device_class=BinarySensorDeviceClass.HEAT,
 )
+HOLIDAY_MODE = BinarySensorEntityDescription(
+    key="holiday_mode", translation_key="holiday_mode", icon="mdi:palm-tree",
+)
+MAINS_FORCED_CUTOFF = BinarySensorEntityDescription(
+    key="mains_forced_cutoff", translation_key="mains_forced_cutoff",
+    icon="mdi:power-plug-off",
+)
 
 
 async def async_setup_entry(
@@ -24,8 +31,26 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the heating indicator."""
-    async_add_entities(
-        [VGuardHeating(entry.runtime_data, HEATING, protocol.CODE_HEATER_HEATING)])
+    device = entry.runtime_data
+    if not device.is_inverter:
+        async_add_entities([VGuardHeating(device, HEATING, protocol.CODE_HEATER_HEATING)])
+        return
+
+    descriptions = {"VG100": HOLIDAY_MODE, "VG038": MAINS_FORCED_CUTOFF}
+    added: set[str] = set()
+
+    def add_reported(codes: set[str]) -> None:
+        new_codes = codes.intersection(descriptions).difference(added)
+        if not new_codes:
+            return
+        async_add_entities(
+            VGuardReportedBinarySensor(device, descriptions[code], code)
+            for code in new_codes
+        )
+        added.update(new_codes)
+
+    add_reported(set(device.values))
+    entry.async_on_unload(device.async_add_listener(add_reported))
 
 
 class VGuardHeating(VGuardEntity, BinarySensorEntity):
@@ -36,3 +61,15 @@ class VGuardHeating(VGuardEntity, BinarySensorEntity):
         if (heating := self.raw) is None:
             return None
         return heating == "1"
+
+
+class VGuardReportedBinarySensor(VGuardEntity, BinarySensorEntity):
+    """A binary state the inverter reports without accepting control commands."""
+
+    @property
+    def is_on(self) -> bool | None:
+        if self.raw == "1":
+            return True
+        if self.raw == "0":
+            return False
+        return None
